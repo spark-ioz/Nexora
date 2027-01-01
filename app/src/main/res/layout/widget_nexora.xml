@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="18dp"
-    android:background="#795548">
+    android:background="#123F35">
 
     <TextView
         android:layout_width="wrap_content"
@@ -20,8 +20,8 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="YOUR KNOWLEDGE VAULT"
-        android:textColor="#EAD8C8"
+        android:text="STUDY LIBRARY"
+        android:textColor="#D8E5DE"
         android:textSize="9sp"
         android:letterSpacing="0.15" />
 
@@ -30,7 +30,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
-        android:text="0 Lessons"
+        android:text="0 Notes"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold" />
@@ -47,12 +47,12 @@
             android:layout_height="48dp"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="+ New Lesson"
+            android:text="+ New Note"
             android:textColor="#3E3028"
             android:textStyle="bold"
-            android:background="#C49A78" />
+            android:background="#DBEAAB" />
 
-        <Space
+        <TextView
             android:layout_width="8dp"
             android:layout_height="1dp" />
 
@@ -65,7 +65,7 @@
             android:text="★ Favorites"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
-            android:background="#5D4037" />
+            android:background="#295A4B" />
 
     </LinearLayout>
 

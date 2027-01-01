@@ -1,117 +1,19 @@
-# Nexora 📚
+# Nexora 2.0.0
 
-**Nexora** is a modern Android learning and note-management application designed to help students organize their lessons, notes, subjects, and study materials in one place.
+Standalone Android study notebook. Install Nexora-2.0.0.apk alongside the original app. The new package io.nexora.study starts empty. Keep the original app installed to access v1 notes.
 
-## ✨ Features
+## Using the app
 
-* 📝 Create and edit notes
-* 📚 Organize notes by subjects
-* 📎 Add multiple attachments to a lesson
-* 📄 Support for PDFs and other documents
-* 🖼️ Add images and screenshots
-* 🔗 Store links and code snippets
-* 🔍 Search notes quickly
-* ⭐ Favorite important lessons
-* 📌 Pin important notes
-* 🏷️ Add tags to notes
-* 🕐 View recent lessons
-* 🌙 Light and dark mode
-* 📱 Home-screen widget
-* 💾 Local/offline note storage
-* 🎨 Modern Hazel/Brown themed interface
-* 📂 Organized file attachments
+Write a note, type a subject, and use the paperclip to copy documents into private storage. Tap the pin to keep a note at the top, or bookmark it for Saved. Settings includes appearance, bin, export and restore. Restore adds missing note IDs and skips existing IDs, including notes in the bin. Export includes the bin. Treat ZIP archives as private because they are unencrypted. Back up before uninstalling or changing phones.
 
-## 📱 Screenshots
+## Development
 
-Screenshots of the application can be added here in future updates.
+Use JDK 17, Android SDK 35 and an up-to-date Android System WebView. Run ./gradlew assembleDebug or gradlew.bat assembleDebug. Debug builds use a different signing key. Never commit signing material. Preserve the v2 release key for future upgrades.
 
-## 🚀 Installation
+The bundled HTML/CSS/JS runs in a local WebView without internet permission. MainActivity handles SQLite, the system document picker, backup archives and sharing. Files serves private attachments with temporary read grants. NexoraWidget opens quick actions. Each SQLite row holds one note with indexed modification time and JSON content. Attachments live in private files under generated IDs.
 
-### Option 1 — Download the APK
+## Limits and verification
 
-Go to the **Releases** section of this repository and download the latest APK.
+Designed for personal libraries. All note text loads in memory. Each body accepts 45,000 characters. Attachments up to 1 GiB each, subject to free space. Backup metadata is capped at 32 MB. Detached file copies may remain in app storage. No cloud sync or automatic v1 import.
 
-1. Download the `.apk` file.
-2. Open the APK on your Android device.
-3. Allow installation from the required source if Android asks.
-4. Install Nexora.
-5. Open the application.
-
-### Option 2 — Build from Source
-
-Clone the repository:
-
-```bash
-git clone https://github.com/spark-ioz/Nexora.git
-```
-
-Open the project in **Android Studio**.
-
-Allow Gradle to sync and then select:
-
-**Build → Build Bundle(s) / APK(s) → Build APK(s)**
-
-The generated APK can be found under:
-
-```text
-app/build/outputs/apk/
-```
-
-## 🛠️ Technologies Used
-
-* **Kotlin**
-* **Jetpack Compose**
-* **Material 3**
-* **Android SDK**
-* **Gradle**
-* **SharedPreferences**
-* **Android FileProvider**
-
-## 📂 Project Structure
-
-```text
-Nexora/
-├── app/
-│   └── src/
-│       └── main/
-│           ├── java/
-│           ├── res/
-│           └── AndroidManifest.xml
-├── gradle/
-├── build.gradle.kts
-├── settings.gradle.kts
-└── README.md
-```
-
-## 🔐 Data & Privacy
-
-Nexora is designed to store notes and attachments locally on the device.
-
-No account is required to use the basic note-taking functionality.
-
-## 📦 Current Release
-
-**Version:** `v1.0.0`
-
-This is the initial public release of Nexora.
-
-## 🔮 Future Improvements
-
-Planned improvements may include:
-
-* Cloud backup and synchronization
-* App lock
-* Improved file preview
-* Additional customization
-* Better backup and restore options
-* More productivity features
-
-## 👨‍💻 Developer
-
-**Nexora**
-
-Built as an Android learning and productivity project.
-
-## 📄 License
-
-This project currently does not specify a separate open-source license.
+Run tests/ui.py from the project root with Python Playwright and Chromium installed. The tests use a simulated bridge. Verify widget actions, file grants, rotation, process recovery, export, restore and duplicate handling on a device before relying on the app for your only copy.
